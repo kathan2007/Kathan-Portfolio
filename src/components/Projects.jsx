@@ -24,8 +24,8 @@ const projects = [
     ],
     color: "#00f3ff",
     src: societyImg,
-    github: "https://github.com/Kathan-Darji",
-    live: "https://kathan-portfolio.vercel.app",
+    github: "https://github.com/kathan2007/society_maintenance",
+    live: "https://society-maintenance-phi.vercel.app",
     
     // Detailed Breakdown for Modal
     techBreakdown: [
@@ -162,8 +162,8 @@ Tech: Next.js 14, TypeScript, Node.js, Express, Prisma, PostgreSQL, FastAPI, Red
     stack: ["React", "Live2D", "Python Backend", "WebSockets"],
     color: "#bc13fe",
     src: novaImg,
-    github: "https://github.com/Kathan-Darji",
-    live: "https://kathan-portfolio.vercel.app"
+    github: "https://github.com/kathan2007/Nova-Ai",
+    live: "https://nova-arc.netlify.app/"
   },
   {
     id: "ecommerce",
@@ -173,8 +173,8 @@ Tech: Next.js 14, TypeScript, Node.js, Express, Prisma, PostgreSQL, FastAPI, Red
     stack: ["React", "HTML5", "CSS3", "Tailwind CSS"],
     color: "#00ff9d",
     src: EcommerceImg,
-    github: "https://github.com/Kathan-Darji",
-    live: "https://kathan-portfolio.vercel.app"
+    github: "",
+    live: ""
   },
   {
     id: "weather-app",
