@@ -3,6 +3,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring, AnimatePresence }
 import { FaGithub, FaExternalLinkAlt, FaTimes, FaCheck, FaCopy, FaLayerGroup } from 'react-icons/fa';
 
 // Import Images
+import beatboxImg from '../assets/beatbox.png';
 import societyImg from '../assets/society_maintenance.png';
 import pulsesupplyImg from '../assets/pulsesupply.jpg';
 import novaImg from '../assets/nova.png';
@@ -11,6 +12,73 @@ import weatherImg from '../assets/weather.png';
 import MarketpredictionImg from '../assets/Marketprediction.png';
 
 const projects = [
+  {
+    id: "beatbox",
+    title: "BeatBox",
+    fullTitle: "BeatBox — Session-Aware Music Discovery & Streaming PWA",
+    subtitle: "Session-Aware Music Discovery & Streaming PWA",
+    tagline: "A full-stack, Spotify-style music web app focused on Hindi/Bollywood and global music, powered by the YouTube Data API v3 and official YouTube IFrame Player.",
+    description: "Spotify-style music discovery & streaming PWA featuring a Session-Aware Recommendation Engine (mood hysteresis, Co-Play graph, time-decayed taste profiles), PostgreSQL Quota Manager with 7-day caching, JWT httpOnly auth, and drag-and-drop playlists.",
+    stack: [
+      "React 18", "TypeScript", "Vite", "Tailwind CSS",
+      "TanStack Query", "Zustand", "Node.js", "Express",
+      "PostgreSQL", "YouTube API v3", "Vitest", "PWA"
+    ],
+    color: "#00ff9d",
+    src: beatboxImg,
+    github: "https://github.com/kathan2007/BeatBox",
+    live: "https://beat-box-three.vercel.app",
+
+    techBreakdown: [
+      {
+        category: "Frontend & State",
+        tools: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "Zustand", "Installable PWA"]
+      },
+      {
+        category: "Backend & Auth",
+        tools: ["Node.js", "Express.js", "JWT + Rotating httpOnly Cookie Auth", "RESTful APIs"]
+      },
+      {
+        category: "Database & Caching",
+        tools: ["PostgreSQL", "7-Day Search Caching", "Quota Manager Ledger", "Co-Play Graph Storage"]
+      },
+      {
+        category: "Media & Testing",
+        tools: ["YouTube Data API v3", "Official YouTube IFrame Player", "Vitest"]
+      }
+    ],
+
+    keyFeatures: [
+      {
+        title: "Session-Aware Recommendation Engine",
+        icon: "🎧",
+        description: "Engineered a custom recommendation engine combining mood hysteresis, a Co-Play graph, artist/channel diversity constraints, and time-decayed user taste profiles for seamless Hindi/Bollywood and global music discovery."
+      },
+      {
+        title: "PostgreSQL-Backed Quota Optimization Architecture",
+        icon: "⚡",
+        description: "Built a PostgreSQL-backed YouTube API v3 Quota Manager with 7-day search caching to drastically minimize API unit consumption while keeping search and mood-feed responses fast."
+      },
+      {
+        title: "Secure Auth & Optimistic Playlists",
+        icon: "🔒",
+        description: "Implemented JWT authentication with rotating httpOnly cookies, drag-and-drop playlist reordering, and optimistic UI updates for instant track likes via TanStack Query and Zustand."
+      },
+      {
+        title: "Installable PWA & Automated Testing",
+        icon: "📱",
+        description: "Configured installable Progressive Web App (PWA) support with the official YouTube IFrame Player and unit/integration test coverage using Vitest."
+      }
+    ],
+
+    resumeSnippet: `BeatBox – Session-Aware Music Discovery & Streaming PWA
+Tech: React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand, Node.js, Express, PostgreSQL, YouTube API v3, Vitest, PWA
+
+• Built a full-stack Spotify-style music web app for Hindi/Bollywood and global music using YouTube Data API v3 and official IFrame Player.
+• Engineered a Session-Aware Recommendation Engine with mood hysteresis, Co-Play graph, artist/channel diversity, and time-decayed taste profiles.
+• Implemented a PostgreSQL-backed Quota Manager with 7-day search caching to optimize YouTube API v3 quota usage.
+• Added JWT + rotating httpOnly cookie auth, drag-and-drop playlists, optimistic likes, Vitest tests, and installable PWA support.`
+  },
   {
     id: "smartsociety",
     title: "SmartSociety",

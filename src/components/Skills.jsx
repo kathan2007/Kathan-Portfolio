@@ -2,13 +2,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   FaAws, FaDocker, FaReact, FaNodeJs, FaPython, FaHtml5, FaCss3Alt, FaDatabase, 
-  FaShieldAlt, FaClock, FaGithub 
+  FaShieldAlt, FaClock, FaGithub, FaCubes 
 } from 'react-icons/fa';
 import { 
   SiKubernetes, SiMongodb, SiExpress, SiJavascript, SiBootstrap, 
   SiTypescript, SiFramer, SiChartdotjs, SiSocketdotio, 
   SiJsonwebtokens, SiRazorpay, SiNginx, SiGithubactions, 
-  SiPostman, SiVercel, SiRender 
+  SiPostman, SiVercel, SiVite, SiTailwindcss, SiReactquery,
+  SiPostgresql, SiYoutube, SiVitest, SiPwa
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
 
@@ -20,6 +21,11 @@ const skillCategories = [
       { name: "React.js (React 19)", icon: <FaReact className="text-4xl" />, color: "#61DAFB" },
       { name: "TypeScript", icon: <SiTypescript className="text-4xl" />, color: "#3178C6" },
       { name: "JavaScript (ES6+)", icon: <SiJavascript className="text-4xl" />, color: "#F7DF1E" },
+      { name: "Vite", icon: <SiVite className="text-4xl" />, color: "#646CFF" },
+      { name: "Tailwind CSS", icon: <SiTailwindcss className="text-4xl" />, color: "#06B6D4" },
+      { name: "TanStack Query", icon: <SiReactquery className="text-4xl" />, color: "#FF4154" },
+      { name: "Zustand", icon: <FaCubes className="text-4xl" />, color: "#F59E0B" },
+      { name: "PWA", icon: <SiPwa className="text-4xl" />, color: "#5A0FC8" },
       { name: "HTML5 / CSS3", icon: <FaHtml5 className="text-4xl" />, color: "#E34F26" },
       { name: "Bootstrap 5", icon: <SiBootstrap className="text-4xl" />, color: "#7952B3" },
       { name: "Responsive UI", icon: <FaCss3Alt className="text-4xl" />, color: "#1572B6" },
@@ -40,6 +46,7 @@ const skillCategories = [
       { name: "Bcrypt Security", icon: <FaShieldAlt className="text-4xl" />, color: "#00ff9d" },
       { name: "Scheduled Cron Jobs", icon: <FaClock className="text-4xl" />, color: "#FFB800" },
       { name: "Razorpay Gateway", icon: <SiRazorpay className="text-4xl" />, color: "#00baec" },
+      { name: "YouTube API v3", icon: <SiYoutube className="text-4xl" />, color: "#FF0000" },
       { name: "Python", icon: <FaPython className="text-4xl" />, color: "#3776AB" },
     ]
   },
@@ -48,6 +55,7 @@ const skillCategories = [
     accent: "#47A248",
     skills: [
       { name: "MongoDB 7.0", icon: <SiMongodb className="text-4xl" />, color: "#47A248" },
+      { name: "PostgreSQL", icon: <SiPostgresql className="text-4xl" />, color: "#4169E1" },
       { name: "Mongoose ODM", icon: <SiMongodb className="text-4xl" />, color: "#13aa52" },
       { name: "MongoDB Atlas (Cloud)", icon: <FaDatabase className="text-4xl" />, color: "#00ed64" },
       { name: "Schema Design", icon: <FaDatabase className="text-4xl" />, color: "#00f3ff" },
@@ -66,6 +74,7 @@ const skillCategories = [
       { name: "AWS EC2/S3", icon: <FaAws className="text-4xl" />, color: "#FF9900" },
       { name: "Vercel / Render Cloud", icon: <SiVercel className="text-4xl" />, color: "#ffffff" },
       { name: "Postman", icon: <SiPostman className="text-4xl" />, color: "#FF6C37" },
+      { name: "Vitest", icon: <SiVitest className="text-4xl" />, color: "#6E9F18" },
       { name: "Kubernetes", icon: <SiKubernetes className="text-4xl" />, color: "#326CE5" },
     ]
   }
