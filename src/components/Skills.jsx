@@ -2,14 +2,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   FaAws, FaDocker, FaReact, FaNodeJs, FaPython, FaHtml5, FaCss3Alt, FaDatabase, 
-  FaShieldAlt, FaClock, FaGithub, FaCubes 
+  FaShieldAlt, FaClock, FaGithub, FaCubes, FaChartBar 
 } from 'react-icons/fa';
 import { 
   SiKubernetes, SiMongodb, SiExpress, SiJavascript, SiBootstrap, 
   SiTypescript, SiFramer, SiChartdotjs, SiSocketdotio, 
   SiJsonwebtokens, SiRazorpay, SiNginx, SiGithubactions, 
   SiPostman, SiVercel, SiVite, SiTailwindcss, SiReactquery,
-  SiPostgresql, SiYoutube, SiVitest, SiPwa
+  SiPostgresql, SiYoutube, SiVitest, SiPwa, SiDjango, SiGooglegemini, SiPytest
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
 
@@ -30,6 +30,7 @@ const skillCategories = [
       { name: "Bootstrap 5", icon: <SiBootstrap className="text-4xl" />, color: "#7952B3" },
       { name: "Responsive UI", icon: <FaCss3Alt className="text-4xl" />, color: "#1572B6" },
       { name: "Framer Motion", icon: <SiFramer className="text-4xl" />, color: "#0055FF" },
+      { name: "Recharts", icon: <FaChartBar className="text-4xl" />, color: "#22B5BF" },
       { name: "Chart.js", icon: <SiChartdotjs className="text-4xl" />, color: "#FF6384" },
       { name: "REST API Integration", icon: <TbApi className="text-4xl" />, color: "#00f3ff" },
     ]
@@ -48,6 +49,8 @@ const skillCategories = [
       { name: "Razorpay Gateway", icon: <SiRazorpay className="text-4xl" />, color: "#00baec" },
       { name: "YouTube API v3", icon: <SiYoutube className="text-4xl" />, color: "#FF0000" },
       { name: "Python", icon: <FaPython className="text-4xl" />, color: "#3776AB" },
+      { name: "Django 5 & DRF", icon: <SiDjango className="text-4xl" />, color: "#092E20" },
+      { name: "Gemini 2.5 Flash", icon: <SiGooglegemini className="text-4xl" />, color: "#8E75B2" },
     ]
   },
   {
@@ -75,6 +78,7 @@ const skillCategories = [
       { name: "Vercel / Render Cloud", icon: <SiVercel className="text-4xl" />, color: "#ffffff" },
       { name: "Postman", icon: <SiPostman className="text-4xl" />, color: "#FF6C37" },
       { name: "Vitest", icon: <SiVitest className="text-4xl" />, color: "#6E9F18" },
+      { name: "Pytest", icon: <SiPytest className="text-4xl" />, color: "#0A9EDC" },
       { name: "Kubernetes", icon: <SiKubernetes className="text-4xl" />, color: "#326CE5" },
     ]
   }

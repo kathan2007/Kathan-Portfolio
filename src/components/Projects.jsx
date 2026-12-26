@@ -1,8 +1,9 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaTimes, FaCheck, FaCopy, FaLayerGroup } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaTimes, FaCheck, FaCopy, FaLayerGroup, FaUsers } from 'react-icons/fa';
 
 // Import Images
+import fitnesstrackerImg from '../assets/fitnesstracker.jpg';
 import beatboxImg from '../assets/beatbox.png';
 import societyImg from '../assets/society_maintenance.png';
 import pulsesupplyImg from '../assets/pulsesupply.jpg';
@@ -12,6 +13,97 @@ import weatherImg from '../assets/weather.png';
 import MarketpredictionImg from '../assets/Marketprediction.png';
 
 const projects = [
+  {
+    id: "fitness-tracker",
+    title: "Fitness Tracker",
+    fullTitle: "Fitness Tracker — AI-Powered Fitness & Nutrition PWA",
+    subtitle: "AI-Powered Fitness & Nutrition PWA",
+    teamBadge: "Team Project (2 Members)",
+    caseStudyLabel: "View Case Study",
+    tagline: "Collaborative 2-member full-stack PWA combining Gemini 2.5 Flash meal scanning, Mifflin-St Jeor nutrition targets, adaptive workouts, and accelerometer step tracking.",
+    description: "Collaborative 2-member AI fitness & nutrition PWA featuring Gemini 2.5 Flash meal scanning, adaptive workout splits, and real-time browser pedometer & hydration tracking.",
+    stack: [
+      "React", "Vite", "Tailwind CSS", "Framer Motion", "Recharts", "Vite PWA",
+      "Python", "Django 5", "DRF", "SimpleJWT", "Pytest",
+      "PostgreSQL (Neon)", "Gemini 2.5 Flash", "ExerciseDB API", "Docker", "Render", "Vercel"
+    ],
+    color: "#bc13fe",
+    src: fitnesstrackerImg,
+    github: "https://github.com/kathan2007/Fitness-Tracker",
+    live: "https://fitness-tracker-wheat-alpha.vercel.app",
+
+    techBreakdown: [
+      {
+        category: "Frontend",
+        tools: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Recharts", "Vite PWA", "Web Notifications API", "DeviceMotion API"]
+      },
+      {
+        category: "Backend & Testing",
+        tools: ["Python", "Django 5", "Django REST Framework (DRF)", "SimpleJWT", "Pytest"]
+      },
+      {
+        category: "Database & AI",
+        tools: ["PostgreSQL (Neon)", "Google Gemini 2.5 Flash", "ExerciseDB / WorkoutX API"]
+      },
+      {
+        category: "DevOps & Hosting",
+        tools: ["Docker", "Render", "Vercel"]
+      }
+    ],
+
+    keyFeatures: [
+      {
+        title: "AI Food Scanner (Gemini 2.5 Flash)",
+        icon: "📸",
+        description: "Upload or snap a meal photo -> Google Gemini 2.5 Flash returns structured calories, protein, carbs, fats, fiber, and a confidence score, saved atomically to the daily food diary."
+      },
+      {
+        title: "Smart Onboarding & Nutrition Engine",
+        icon: "🧬",
+        description: "8-step personalized setup computing Mifflin-St Jeor BMR, TDEE, safe calorie floors, and macro targets, paired with selectable Hero Themes (Goku, Thor, Toji, Hulk)."
+      },
+      {
+        title: "Adaptive Workout Generator",
+        icon: "🏋️",
+        description: "Generates weekly splits (PPL, Bro Split, Upper/Lower, Full Body) with Home (bodyweight/dumbbell) and Gym modes, per-set completion tracking, exercise swap modal, and animated form GIFs."
+      },
+      {
+        title: "PWA Step Counter & Hydration Tracker",
+        icon: "💧",
+        description: "Real-time browser accelerometer pedometer (DeviceMotion low-pass gravity filter + peak detection) and customizable water reminder alarms via the Web Notifications API."
+      },
+      {
+        title: "Weekly Analytics Dashboard",
+        icon: "📊",
+        description: "Interactive Recharts visualizations tracking 7-day calorie adherence, weight trends, daily steps, and workout streaks."
+      }
+    ],
+
+    architecture: [
+      "Collaborative 2-Member Team Project owning end-to-end architecture, UI/UX design, full-stack integration, and cloud deployment.",
+      "React + Vite PWA frontend hosted on Vercel communicating with a Dockerized Django 5 / DRF REST API on Render secured by SimpleJWT.",
+      "Serverless PostgreSQL (Neon) storing user nutrition profiles, atomic food diary logs, workout splits, and 7-day telemetry."
+    ],
+
+    challenges: [
+      {
+        title: "Noisy Browser Accelerometer Readings",
+        solution: "Implemented a DeviceMotion low-pass gravity filter combined with dynamic peak detection to accurately count steps in-browser without native mobile SDKs."
+      },
+      {
+        title: "Consistent Structured Nutrition Output from Meal Photos",
+        solution: "Designed strict structured prompting with Google Gemini 2.5 Flash returning validated macros, fiber, and confidence scores before atomic diary persistence."
+      }
+    ],
+
+    resumeSnippet: `Fitness Tracker – AI-Powered Fitness & Nutrition PWA (2-Member Team Project)
+Tech: React, Vite, Tailwind CSS, Framer Motion, Recharts, Vite PWA, Python, Django 5, DRF, SimpleJWT, PostgreSQL (Neon), Gemini 2.5 Flash, Docker
+
+• Collaborated in a 2-member team from architecture & UI/UX design to full-stack integration and cloud deployment (Vercel, Render, Neon).
+• Built an AI Food Scanner using Google Gemini 2.5 Flash for structured macro extraction and atomic daily food diary logging.
+• Engineered an 8-step Mifflin-St Jeor nutrition engine, adaptive workout split generator (PPL/Upper-Lower/Full Body), and Recharts 7-day analytics.
+• Implemented a browser DeviceMotion pedometer (low-pass filter + peak detection) and Web Notifications hydration reminders.`
+  },
   {
     id: "beatbox",
     title: "BeatBox",
@@ -331,6 +423,14 @@ const TiltCard = ({ project, onOpenDetails }) => {
         className="relative w-full h-[180px] bg-black/40 border-b border-white/10 overflow-hidden z-10 shrink-0"
         style={{ transform: "translateZ(30px)" }}
       >
+        {project.teamBadge && (
+          <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 border border-[#bc13fe]/60 backdrop-blur-md">
+            <FaUsers className="text-[#bc13fe] text-[10px]" />
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white">
+              {project.teamBadge}
+            </span>
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#050b14] to-transparent z-10" />
         {project.src ? (
           <img 
@@ -364,7 +464,7 @@ const TiltCard = ({ project, onOpenDetails }) => {
                 className="text-[10px] px-2 py-0.5 rounded-full bg-[#00f3ff]/15 border border-[#00f3ff]/40 text-[#00f3ff] hover:bg-[#00f3ff]/30 transition-all cursor-pointer flex items-center gap-1 shrink-0"
                 title="View Full Architecture & Specs"
               >
-                <FaLayerGroup className="text-[9px]" /> Specs
+                <FaLayerGroup className="text-[9px]" /> {project.caseStudyLabel || "Specs"}
               </button>
             )}
           </div>
@@ -461,10 +561,15 @@ const ProjectDetailModal = ({ project, onClose }) => {
         {/* Top Header */}
         <div className="flex items-start justify-between p-6 border-b border-white/10 bg-white/[0.02]">
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#00f3ff]/20 text-[#00f3ff] border border-[#00f3ff]/40">
                 Full-Stack Architecture & DevOps
               </span>
+              {project.teamBadge && (
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#bc13fe]/20 text-[#e099ff] border border-[#bc13fe]/40 flex items-center gap-1">
+                  <FaUsers className="text-[10px]" /> {project.teamBadge}
+                </span>
+              )}
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
                 Production-Ready
               </span>
@@ -486,10 +591,10 @@ const ProjectDetailModal = ({ project, onClose }) => {
         </div>
 
         {/* Tab Controls */}
-        <div className="flex items-center gap-2 px-6 pt-4 border-b border-white/10 bg-black/20">
+        <div className="flex items-center gap-2 px-6 pt-4 border-b border-white/10 bg-black/20 overflow-x-auto">
           <button
             onClick={() => setActiveTab('features')}
-            className={`pb-3 px-3 text-xs sm:text-sm font-semibold transition-all border-b-2 cursor-pointer ${
+            className={`pb-3 px-3 text-xs sm:text-sm font-semibold transition-all border-b-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'features'
                 ? 'border-[#00f3ff] text-[#00f3ff]'
                 : 'border-transparent text-gray-400 hover:text-gray-200'
@@ -497,9 +602,21 @@ const ProjectDetailModal = ({ project, onClose }) => {
           >
             🌟 Key Features & Impact
           </button>
+          {(project.architecture || project.challenges) && (
+            <button
+              onClick={() => setActiveTab('architecture')}
+              className={`pb-3 px-3 text-xs sm:text-sm font-semibold transition-all border-b-2 cursor-pointer whitespace-nowrap ${
+                activeTab === 'architecture'
+                  ? 'border-[#00f3ff] text-[#00f3ff]'
+                  : 'border-transparent text-gray-400 hover:text-gray-200'
+              }`}
+            >
+              🏗️ Architecture & Challenges
+            </button>
+          )}
           <button
             onClick={() => setActiveTab('stack')}
-            className={`pb-3 px-3 text-xs sm:text-sm font-semibold transition-all border-b-2 cursor-pointer ${
+            className={`pb-3 px-3 text-xs sm:text-sm font-semibold transition-all border-b-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'stack'
                 ? 'border-[#00f3ff] text-[#00f3ff]'
                 : 'border-transparent text-gray-400 hover:text-gray-200'
@@ -509,7 +626,7 @@ const ProjectDetailModal = ({ project, onClose }) => {
           </button>
           <button
             onClick={() => setActiveTab('resume')}
-            className={`pb-3 px-3 text-xs sm:text-sm font-semibold transition-all border-b-2 cursor-pointer ${
+            className={`pb-3 px-3 text-xs sm:text-sm font-semibold transition-all border-b-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'resume'
                 ? 'border-[#00f3ff] text-[#00f3ff]'
                 : 'border-transparent text-gray-400 hover:text-gray-200'
@@ -539,6 +656,37 @@ const ProjectDetailModal = ({ project, onClose }) => {
                   </p>
                 </div>
               ))}
+            </div>
+          )}
+
+          {activeTab === 'architecture' && (project.architecture || project.challenges) && (
+            <div className="space-y-6">
+              {project.architecture && (
+                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+                  <h4 className="text-xs uppercase font-bold text-[#00f3ff] tracking-widest">
+                    System Architecture & Collaboration
+                  </h4>
+                  <ul className="space-y-2 text-gray-300 text-xs sm:text-sm leading-relaxed list-disc pl-5">
+                    {project.architecture.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.challenges && (
+                <div className="space-y-3">
+                  <h4 className="text-xs uppercase font-bold text-[#bc13fe] tracking-widest">
+                    Engineering Challenges Solved
+                  </h4>
+                  {project.challenges.map((item, idx) => (
+                    <div key={idx} className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                      <div className="font-bold text-white text-sm mb-1">{item.title}</div>
+                      <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">{item.solution}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
