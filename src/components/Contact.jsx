@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaInstagram } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -11,21 +11,82 @@ export default function Contact() {
     alert("System message transmitted.");
   };
 
-  const socials = [
-    { icon: <FaGithub />, link: "https://github.com/kathan2007", color: "#ffffff" },
-    { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/kathan-darji-249157307/", color: "#0077B5" },
-    { icon: <FaInstagram />, link: "https://www.instagram.com/darji_kathan/", color: "#1DA1F2" },
-    { icon: <FaEnvelope />, link: "https://mail.google.com/kathandarji004@gmail.com", color: "#ea4335" }
+  const contactLinks = [
+    {
+      label: "GitHub",
+      value: "github.com/kathan2007",
+      icon: <FaGithub />,
+      link: "https://github.com/kathan2007",
+      color: "#ffffff",
+      external: true
+    },
+    {
+      label: "LinkedIn",
+      value: "in/kathan-darji-249157307",
+      icon: <FaLinkedin />,
+      link: "https://www.linkedin.com/in/kathan-darji-249157307/",
+      color: "#0077B5",
+      external: true
+    },
+    {
+      label: "Email",
+      value: "kathandarji004@gmail.com",
+      icon: <FaEnvelope />,
+      link: "mailto:kathandarji004@gmail.com",
+      color: "#ea4335",
+      external: false
+    },
+    {
+      label: "Phone",
+      value: "9898216064",
+      icon: <FaPhoneAlt />,
+      link: "tel:9898216064",
+      color: "#00ff9d",
+      external: false
+    }
   ];
 
   return (
-    <section className="relative w-full py-20 flex flex-col items-center z-10">
+    <section id="contact" className="relative w-full py-20 flex flex-col items-center z-10">
       <div className="w-full flex items-center gap-4 mb-16">
         <h2 className="text-3xl md:text-5xl font-bold tracking-wider text-white glow-text uppercase">
           05. Comm Link
         </h2>
         <div className="h-[1px] flex-grow bg-gradient-to-r from-[#ff00e4] to-transparent shadow-[0_0_10px_#ff00e4]"></div>
       </div>
+
+      {/* Direct Contact Info Outside Contact Box */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10"
+      >
+        {contactLinks.map((item, idx) => (
+          <motion.a
+            key={idx}
+            href={item.link}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
+            whileHover={{ scale: 1.02, y: -2 }}
+            className="glass-panel px-5 py-4 rounded-xl border border-white/10 hover:border-[#00f3ff]/50 transition-all duration-300 flex items-center gap-4 group relative overflow-hidden"
+          >
+            <div
+              className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-transform duration-300 group-hover:scale-110"
+              style={{ color: item.color, filter: `drop-shadow(0 0 6px ${item.color}80)` }}
+            >
+              {item.icon}
+            </div>
+            <div className="flex items-center gap-2 min-w-0 font-mono text-xs sm:text-sm">
+              <span className="text-gray-400 font-semibold shrink-0">{item.label} :-</span>
+              <span className="text-white group-hover:text-[#00f3ff] transition-colors truncate">
+                {item.value}
+              </span>
+            </div>
+          </motion.a>
+        ))}
+      </motion.div>
 
       <motion.div 
         initial={{ opacity: 0, scale: 0.9 }}
@@ -93,23 +154,6 @@ export default function Contact() {
               <div className="absolute inset-0 shadow-[0_0_20px_#00f3ff] opacity-0 group-hover/btn:opacity-100 transition-opacity z-0"></div>
             </motion.button>
           </form>
-
-          <div className="mt-10 flex items-center justify-center gap-6">
-            {socials.map((social, idx) => (
-              <motion.a 
-                key={idx}
-                href={social.link}
-                whileHover={{ scale: 1.2, y: -5 }}
-                className="text-2xl text-gray-400 transition-colors duration-300 relative group"
-              >
-                {/* Custom glowing hover effect */}
-                <div className="absolute inset-0 rounded-full blur-[10px] opacity-0 group-hover:opacity-60 transition-opacity" style={{ backgroundColor: social.color }}></div>
-                <div className="relative z-10 group-hover:text-white" style={{ filter: `drop-shadow(0 0 5px ${social.color})` }}>
-                  {social.icon}
-                </div>
-              </motion.a>
-            ))}
-          </div>
 
         </div>
       </motion.div>
