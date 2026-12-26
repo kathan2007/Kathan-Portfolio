@@ -3,7 +3,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring, AnimatePresence }
 import { FaGithub, FaExternalLinkAlt, FaTimes, FaCheck, FaCopy, FaLayerGroup, FaUsers } from 'react-icons/fa';
 
 // Import Images
-import fitnesstrackerImg from '../assets/fitnesstracker.jpg';
+import fitnessTrackerImg from '../assets/fitnesstracker.jpg';
 import beatboxImg from '../assets/beatbox.png';
 import societyImg from '../assets/society_maintenance.png';
 import pulsesupplyImg from '../assets/pulsesupply.jpg';
@@ -28,7 +28,7 @@ const projects = [
       "PostgreSQL (Neon)", "Gemini 2.5 Flash", "ExerciseDB API", "Docker", "Render", "Vercel"
     ],
     color: "#bc13fe",
-    src: fitnesstrackerImg,
+    src: fitnessTrackerImg,
     github: "https://github.com/kathan2007/Fitness-Tracker",
     live: "https://fitness-tracker-wheat-alpha.vercel.app",
 
